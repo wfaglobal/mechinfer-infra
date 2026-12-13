@@ -111,7 +111,8 @@ a { color: inherit; }
 @media (max-width: 62rem) { .nav a:not(.cta) { display: none; } }
 @media (max-width: 34rem) {
   .mark svg { width: 60px; height: 43px; }
-  .mark-type b { font-size: 1.6rem; }
+  /* Two words, not one like the parent mark: keep them on a single line. */
+  .mark-type b { font-size: 1.32rem; white-space: nowrap; }
   .mark-type span { display: none; }
 }
 
