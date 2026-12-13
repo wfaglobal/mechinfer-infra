@@ -367,6 +367,28 @@ footer .wrap {
   .form { padding: 1.4rem; }
   .band .big { font-size: 1.9rem; }
 }
+
+/* ---- illustrative figure: rack thermal utilization ---- */
+:root { --heat: #B5612C; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --heat: #E09A66; }
+}
+:root[data-theme="dark"] { --heat: #E09A66; }
+
+.figure { background: var(--panel); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.figure .wrap { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+.util-fig { margin: 0; }
+.util-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  font-family: var(--data); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1rem;
+}
+.util-tag { color: var(--heat); }
+.util { display: block; width: 100%; height: auto; }
+.util-note {
+  margin: 1rem 0 0 0; max-width: 56ch;
+  font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
+}
 </style>
 
 </head>
@@ -439,6 +461,20 @@ footer .wrap {
     <div class="wrap">
       <p>Infra applies mechanism-informed inference to a cooling plant: a declared model of the process that produced the readings, fitted by Bayesian inference, reported as a distribution rather than a point estimate. The mechanism declared here is physical &mdash; the heat transfer relations of the exchanger itself, written down before the data arrive, so the fit can contradict them. Where the data cannot support a quantity at all, that is the finding, and it is reported as such rather than computed anyway.</p>
       <p>The page below is arranged so it can be checked: why the margin has gone, what the module infers, how an engagement runs, and what the method does not do.</p>
+    </div>
+  </div>
+
+
+  <div class="figure">
+    <div class="wrap">
+      <figure class="util-fig">
+        <figcaption class="util-head">
+          <span>Rack thermal utilization &middot; % of each rack&rsquo;s limit</span>
+          <span class="util-tag">Illustrative</span>
+        </figcaption>
+        <svg class="util" viewBox="0 0 1000 210" role="img" aria-label="Illustrative bar chart of rack thermal utilization. Eighteen racks between 49 and 94 per cent of their limit; four at or above 88 per cent are marked for inspection."><line x1="25" y1="186" x2="975" y2="186" stroke="var(--rule)" stroke-width="1"/><rect x="39" y="102.8" width="38" height="83.2" rx="2" fill="var(--teal)" opacity="0.51"/><rect x="91" y="98.0" width="38" height="88.0" rx="2" fill="var(--teal)" opacity="0.53"/><rect x="143" y="107.6" width="38" height="78.4" rx="2" fill="var(--teal)" opacity="0.48"/><rect x="195" y="88.4" width="38" height="97.6" rx="2" fill="var(--teal)" opacity="0.58"/><rect x="247" y="45.2" width="38" height="140.8" rx="2" fill="var(--heat)" opacity="1"/><circle cx="266" cy="32.2" r="5" fill="var(--heat)"/><rect x="299" y="83.6" width="38" height="102.4" rx="2" fill="var(--teal)" opacity="0.6"/><rect x="351" y="93.2" width="38" height="92.8" rx="2" fill="var(--teal)" opacity="0.55"/><rect x="403" y="40.4" width="38" height="145.6" rx="2" fill="var(--heat)" opacity="1"/><circle cx="422" cy="27.4" r="5" fill="var(--heat)"/><rect x="455" y="78.8" width="38" height="107.2" rx="2" fill="var(--teal)" opacity="0.63"/><rect x="507" y="90.0" width="38" height="96.0" rx="2" fill="var(--teal)" opacity="0.57"/><rect x="559" y="69.2" width="38" height="116.8" rx="2" fill="var(--teal)" opacity="0.67"/><rect x="611" y="48.4" width="38" height="137.6" rx="2" fill="var(--teal)" opacity="0.78"/><rect x="663" y="35.6" width="38" height="150.4" rx="2" fill="var(--heat)" opacity="1"/><circle cx="682" cy="22.6" r="5" fill="var(--heat)"/><rect x="715" y="74.0" width="38" height="112.0" rx="2" fill="var(--teal)" opacity="0.65"/><rect x="767" y="85.2" width="38" height="100.8" rx="2" fill="var(--teal)" opacity="0.59"/><rect x="819" y="94.8" width="38" height="91.2" rx="2" fill="var(--teal)" opacity="0.55"/><rect x="871" y="80.4" width="38" height="105.6" rx="2" fill="var(--teal)" opacity="0.62"/><rect x="923" y="42.0" width="38" height="144.0" rx="2" fill="var(--heat)" opacity="1"/><circle cx="942" cy="29.0" r="5" fill="var(--heat)"/></svg>
+        <p class="util-note">Taller bars run closer to their limit. Marked racks are the ones Infra would put on the inspection list &mdash; four of eighteen, rather than the whole hall. The figure is drawn from a simulated loop, not a customer&rsquo;s data.</p>
+      </figure>
     </div>
   </div>
 
