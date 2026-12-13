@@ -273,6 +273,7 @@ em { font-style: italic; }
 
 /* ---- method ---- */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.steps.pair { grid-template-columns: repeat(2, 1fr); }
 .steps li { background: var(--card); border: 1px solid var(--rule); padding: 1.8rem; }
 .steps .glyph {
   display: inline-flex; align-items: center; justify-content: center;
@@ -564,7 +565,7 @@ footer .wrap {
   <section class="block" id="workflow">
     <div class="wrap">
       <div class="block-label"><span class="idx">03</span><h2>How it works</h2></div>
-      <ul class="steps">
+      <ul class="steps pair">
         <li>
           <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><line x1="4" y1="2" x2="4" y2="12"/><line x1="1" y1="2" x2="7" y2="2"/><line x1="1" y1="12" x2="7" y2="12"/></g></svg></span>
           <h3>Infer</h3>
@@ -592,7 +593,7 @@ footer .wrap {
   <section class="block alt" id="pilot">
     <div class="wrap">
       <div class="block-label"><span class="idx">04</span><h2>Start with an offline pilot</h2></div>
-      <ul class="steps">
+      <ul class="steps pair">
         <li>
           <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><line x1="4" y1="2" x2="4" y2="12"/><line x1="1" y1="2" x2="7" y2="2"/><line x1="1" y1="12" x2="7" y2="12"/></g></svg></span>
           <h3>Share an export</h3>
