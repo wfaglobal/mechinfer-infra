@@ -3,7 +3,12 @@
 The MechInfer Infra page, served at **infra.mechinfer.com** by GitHub Pages
 from this repository's `main` branch, root folder.
 
-Infra is the infrastructure module of MechInfer Physical Sciences: DCIM
+This site is deliberately separate from mechinfer.com: no cross-links, and no
+claim of a division structure, until the two are brought under one parent. It
+shares that site's stylesheet, mark and section furniture so the two already
+look like one family when that happens.
+
+Infra: DCIM intelligence for AI infrastructure, inferred from the data a facility
 intelligence for AI infrastructure, inferred from the data a facility
 already collects.
 
