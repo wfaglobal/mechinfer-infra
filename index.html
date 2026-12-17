@@ -142,6 +142,7 @@ a { color: inherit; }
   letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--teal); margin-bottom: 1.2rem;
 }
+.keep { white-space: nowrap; }
 h1 {
   font-family: var(--display); font-weight: 300;
   font-size: clamp(2.3rem, 4.6vw, 4rem);
@@ -443,7 +444,7 @@ footer .wrap {
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Mechanism-informed inference for DCIM infrastructure</span>
+        <span class="eyebrow">Mechanism-informed inference <span class="keep">for DCIM infrastructure</span></span>
         <h1>Infer to see what your sensors can&rsquo;t.</h1>
         <p class="lede">AI racks run hotter than traditional IT. Infra reads what a data center infrastructure management system already records, and uses it to suggest likely causes, show how close each rack is to its limit, and direct inspections. It needs no new hardware.</p>
         <p class="lede ai">It is AI-powered, but not trained on past data: the AI reasons from a declared mechanism using Bayesian inference, so every answer can be traced and checked.</p>

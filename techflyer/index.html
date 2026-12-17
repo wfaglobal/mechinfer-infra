@@ -142,6 +142,7 @@ a { color: inherit; }
   letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--teal); margin-bottom: 1.2rem;
 }
+.keep { white-space: nowrap; }
 h1 {
   font-family: var(--display); font-weight: 300;
   font-size: clamp(2.3rem, 4.6vw, 4rem);
@@ -443,7 +444,7 @@ footer .wrap {
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Mechanism-informed inference for physical systems</span>
+        <span class="eyebrow">Mechanism-informed inference <span class="keep">for physical systems</span></span>
         <h1>Working with faculty and research groups.</h1>
         <p class="lede">MechInfer Tech builds inference tied to the mechanism being measured. Rather than fitting a curve to data, a specification states the physics first, declares in advance what that physics makes identifiable, and then reports what the evidence supports, what it cannot establish, and what to measure next.</p>
         <p class="lede ai">Where the data cannot carry an estimate, it withholds one and says so. We are looking for faculty collaborators who want to develop that kind of specification in their own field.</p>
