@@ -110,9 +110,9 @@ a { color: inherit; }
 .nav a.cta:hover { background: var(--teal); color: var(--paper); }
 @media (max-width: 62rem) { .nav a:not(.cta) { display: none; } }
 @media (max-width: 34rem) {
-  .mark svg { width: 38px; height: 27px; }
+  .mark svg { width: 50px; height: 36px; }
   /* Two words, not one like the parent mark: keep them on a single line. */
-  .mark-type b { font-size: 1.25rem; white-space: nowrap; }
+  .mark-type b { font-size: 1.5rem; white-space: nowrap; }
   .mark-type span { display: none; }
   .topbar .wrap { gap: 0.8rem; min-height: 4.4rem; padding-left: 16px; padding-right: 16px; }
   .mark { gap: 0.55rem; }
@@ -394,6 +394,14 @@ footer .wrap {
 .util-note {
   margin: 1rem 0 0 0; max-width: 56ch;
   font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
+}
+
+@media (max-width: 22.5rem) {
+  .mark svg { width: 38px; height: 27px; }
+  .mark-type b { font-size: 1.2rem; }
+  .mark { gap: 0.45rem; }
+  .nav { gap: 0.55rem; }
+  .nav a.page { font-size: 0.72rem; }
 }
 </style>
 
