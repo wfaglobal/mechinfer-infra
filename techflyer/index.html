@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://infra.mechinfer.com/techflyer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MechInfer">
+<meta property="og:title" content="MechInferTech — research and technology collaboration">
+<meta property="og:url" content="https://infra.mechinfer.com/techflyer/">
+<meta property="og:description" content="MechInferTech works on mechanism-informed inference for physical systems, and is looking for faculty collaborators who want to develop that kind of specification in their own field.">
+<meta name="twitter:card" content="summary_large_image">
+<title>MechInferTech — collaboration</title>
+<meta name="description" content="MechInferTech: research and technology collaboration with faculty and research groups, on mechanism-informed inference for physical systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* A page built to be checked rather than believed: the results, the artefact,
+   the method, the person, the limits. The interval is the structural device. */
+:root {
+  --ink:        #15202E;
+  --ink-soft:   #4A586B;
+  --ink-faint:  #8694A7;
+  --paper:      #FBFBFA;
+  --panel:      #F2F3F2;
+  --card:       #FFFFFF;
+  --rule:       #DDE0E2;
+  --navy:       #0D1B3E;
+  --teal:       #2E7D82;
+  --teal-soft:  #E7F0F0;
+  --band:       #0D1B3E;
+  --band-ink:   #E6EAEF;
+  --band-soft:  #A9B6C8;
+
+  --display: "Spectral", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E6EAEF; --ink-soft: #A5B2C2; --ink-faint: #6D7C8E;
+    --paper: #0E1620; --panel: #121C27; --card: #16202C; --rule: #26323F;
+    --navy: #C9D6EA; --teal: #67B3B6; --teal-soft: #15282B;
+    --band: #16202C; --band-ink: #E6EAEF; --band-soft: #A5B2C2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #E6EAEF; --ink-soft: #A5B2C2; --ink-faint: #6D7C8E;
+  --paper: #0E1620; --panel: #121C27; --card: #16202C; --rule: #26323F;
+  --navy: #C9D6EA; --teal: #67B3B6; --teal-soft: #15282B;
+  --band: #16202C; --band-ink: #E6EAEF; --band-soft: #A5B2C2;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+}
+a { color: inherit; }
+
+.wrap {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+
+/* ---- top bar ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; min-height: 5.5rem;
+}
+.mark { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+.mark svg { flex: none; }
+.mark-type { line-height: 1.05; }
+.mark-type b {
+  font-family: var(--display); font-weight: 400;
+  font-size: 2.1rem; letter-spacing: -0.01em; color: var(--navy);
+}
+.mark-type b i { font-style: normal; color: var(--teal); }
+.mark-type span {
+  display: block; font-size: 0.68rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-faint); margin-top: 0.3rem;
+}
+.nav { display: flex; align-items: center; gap: 2rem; }
+.nav a {
+  text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  color: var(--ink-soft);
+}
+.nav a:hover { color: var(--teal); }
+.nav a.cta {
+  color: var(--paper); background: var(--navy);
+  padding: 0.6rem 1.2rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.nav a.cta:hover { background: var(--teal); color: var(--paper); }
+@media (max-width: 62rem) { .nav a:not(.cta) { display: none; } }
+@media (max-width: 34rem) {
+  .mark svg { width: 60px; height: 43px; }
+  /* Two words, not one like the parent mark: keep them on a single line. */
+  .mark-type b { font-size: 1.32rem; white-space: nowrap; }
+  .mark-type span { display: none; }
+}
+
+/* ---- hero ---- */
+.hero {
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 4rem,
+    var(--panel);
+  background-blend-mode: normal;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--panel) 0%, color-mix(in srgb, var(--panel) 70%, transparent) 60%, var(--panel) 100%);
+}
+.hero .wrap {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 4.5rem; padding-block: 5.5rem 5rem; align-items: center;
+}
+.eyebrow {
+  display: block; font-weight: 600; font-size: 0.76rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 1.2rem;
+}
+h1 {
+  font-family: var(--display); font-weight: 300;
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  line-height: 1.08; letter-spacing: -0.02em;
+  text-wrap: balance; margin: 0 0 1.6rem; color: var(--navy);
+}
+.lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 40rem; }
+.lede.ai {
+  border-left: 3px solid var(--teal); padding-left: 1.1rem;
+  color: var(--ink); font-size: 1.1rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.2rem; }
+.btn {
+  display: inline-block; text-decoration: none;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+  padding: 0.85rem 1.5rem; border: 1px solid var(--navy);
+}
+.btn.solid { background: var(--navy); color: var(--paper); }
+.btn.solid:hover { background: var(--teal); border-color: var(--teal); }
+.btn.line { color: var(--navy); }
+.btn.line:hover { border-color: var(--teal); color: var(--teal); }
+
+.facts {
+  background: var(--card); border: 1px solid var(--rule);
+  box-shadow: 0 20px 50px -30px rgba(13, 27, 62, 0.35);
+}
+.facts-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--rule);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.fact { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--rule); }
+.fact:last-child { border-bottom: none; }
+.fact .v {
+  font-family: var(--display); font-size: 2.1rem; line-height: 1.1;
+  color: var(--navy); font-weight: 400;
+}
+.fact .v small { font-size: 1rem; color: var(--ink-faint); margin-left: 0.3rem; }
+.fact .k { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.3rem; }
+
+/* ---- intro strip ---- */
+.intro { border-bottom: 1px solid var(--rule); }
+.intro .wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem;
+  padding-block: 3.5rem;
+}
+.intro p { color: var(--ink-soft); max-width: none; margin: 0; }
+
+/* ---- sections ---- */
+section.block { padding-block: 5rem; border-top: 1px solid var(--rule); }
+section.block:first-of-type { border-top: none; }
+.block .wrap {
+  display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 4rem;
+}
+.block-label { position: sticky; top: 7.5rem; align-self: start; }
+h2 {
+  font-family: var(--body); font-weight: 600; font-size: 0.76rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--teal); margin: 0;
+}
+.block-label .idx {
+  display: block; font-family: var(--data); font-size: 0.78rem;
+  color: var(--ink-faint); margin-bottom: 0.6rem;
+}
+h3 {
+  font-family: var(--display); font-weight: 500;
+  font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.6rem;
+  text-wrap: balance; color: var(--navy);
+}
+p { margin: 0 0 1.1rem; max-width: 46rem; }
+p:last-child { margin-bottom: 0; }
+em { font-style: italic; }
+.alt { background: var(--panel); }
+
+/* ---- the interval device ---- */
+.chart {
+  margin: 0; background: var(--card); border: 1px solid var(--rule);
+  padding: 2rem 2rem 1.5rem;
+}
+.chart-cap { font-size: 0.9rem; color: var(--ink-soft); max-width: 50rem; margin: 1.3rem 0 0; }
+.row {
+  display: grid; grid-template-columns: 9.5rem 1fr;
+  align-items: center; gap: 0.8rem; padding-block: 0.45rem;
+}
+.row-name { font-size: 0.9rem; color: var(--ink-soft); }
+.track { position: relative; height: 1.4rem; min-width: 0; }
+.track .base { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dotted var(--rule); }
+.bar { position: absolute; top: 50%; height: 3px; background: var(--teal); transform: translateY(-50%); border-radius: 1px; }
+.bar.quiet { background: var(--ink-faint); opacity: 0.55; }
+.cap { position: absolute; top: 50%; width: 1.5px; height: 0.75rem; background: var(--teal); transform: translateY(-50%); }
+.cap.quiet { background: var(--ink-faint); opacity: 0.55; }
+.dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); transform: translate(-50%, -50%); }
+.dot.quiet { background: var(--ink-faint); }
+.ref { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-faint); opacity: 0.45; }
+.axis { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.8rem; margin-top: 0.5rem; }
+.axis-track { position: relative; height: 1.1rem; font-family: var(--data); }
+.tick { position: absolute; top: 0; font-size: 0.7rem; color: var(--ink-faint); transform: translateX(-50%); white-space: nowrap; }
+
+/* ---- benchmark table ---- */
+.tbl-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--rule); margin: 0.4rem 0 1.6rem; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tbl th {
+  text-align: left; font-weight: 600; font-size: 0.68rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint);
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--rule);
+  white-space: nowrap; background: var(--panel);
+}
+.tbl td {
+  padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--rule);
+  font-family: var(--data); font-size: 0.86rem; color: var(--ink-soft); white-space: nowrap;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl td:first-child { font-family: var(--body); font-size: 0.92rem; color: var(--ink); font-weight: 500; }
+.tbl td:last-child { color: var(--teal); font-weight: 500; }
+
+/* ---- findings ---- */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.8rem; }
+.finding {
+  background: var(--card); border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal); padding: 1.8rem;
+  display: flex; flex-direction: column;
+}
+.finding .num {
+  font-family: var(--display); font-size: 1.3rem; line-height: 1.3;
+  color: var(--navy); font-weight: 500; margin-bottom: 0.8rem;
+}
+.finding p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0; }
+.finding .src {
+  display: block; font-size: 0.76rem; color: var(--ink-faint);
+  margin-top: auto; padding-top: 1.2rem; font-family: var(--data);
+}
+
+/* ---- method ---- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.steps.pair { grid-template-columns: repeat(2, 1fr); }
+.steps li { background: var(--card); border: 1px solid var(--rule); padding: 1.8rem; }
+.steps .glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.8rem; height: 2.8rem; background: var(--teal-soft); margin-bottom: 1.2rem;
+}
+.steps p { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 0; }
+
+/* ---- engagement ---- */
+.defs { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.defs div { background: var(--card); border: 1px solid var(--rule); padding: 1.6rem 1.8rem; }
+.defs dt {
+  font-weight: 600; font-size: 0.74rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal);
+}
+.defs dd { margin: 0.6rem 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+
+/* ---- writing ---- */
+.papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.papers li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: baseline;
+  padding-block: 1.2rem; border-bottom: 1px solid var(--rule);
+}
+.papers .t { font-family: var(--display); font-size: 1.2rem; color: var(--navy); }
+.papers .v { font-size: 0.8rem; color: var(--ink-faint); font-family: var(--data); white-space: nowrap; }
+
+/* ---- limits panel ---- */
+.limits { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--ink-faint); padding: 2rem 2.2rem; }
+.limits ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.9rem; }
+.limits li { color: var(--ink-soft); font-size: 0.98rem; }
+
+/* ---- enquiry band ---- */
+.band { background: var(--band); color: var(--band-ink); padding-block: 5.5rem; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 5rem; align-items: start; }
+.band h2 { color: #7FC4C7; margin-bottom: 1.2rem; }
+.band .big {
+  font-family: var(--display); font-weight: 300; font-size: 2.4rem;
+  line-height: 1.15; margin: 0 0 1.2rem; color: var(--band-ink);
+}
+.band p { color: var(--band-soft); }
+.form {
+  display: grid; gap: 1.1rem; background: var(--card); color: var(--ink);
+  padding: 2.2rem; border: 1px solid var(--rule);
+}
+.field { display: grid; gap: 0.4rem; min-width: 0; }
+.field label {
+  font-weight: 600; font-size: 0.7rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.field input, .field textarea {
+  font-family: var(--body); font-size: 0.97rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 0;
+  padding: 0.7rem 0.8rem; width: 100%; min-width: 0;
+}
+.field textarea { resize: vertical; min-height: 8rem; line-height: 1.5; }
+.field input:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: -1px; border-color: var(--teal);
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.form button {
+  font-family: var(--body); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em;
+  color: var(--paper); background: var(--navy);
+  border: none; padding: 0.85rem 1.8rem; cursor: pointer; justify-self: start;
+}
+.form button:hover, .form button:focus-visible { background: var(--teal); }
+.form button[disabled] { opacity: 0.45; cursor: default; }
+.form-status { font-size: 0.88rem; color: var(--ink-soft); min-height: 1.3rem; margin: 0; font-family: var(--data); }
+.form-status[data-state="error"] { color: var(--navy); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+footer { border-top: 1px solid var(--rule); }
+footer .wrap {
+  padding-block: 2rem 2.5rem; font-size: 0.82rem; color: var(--ink-faint);
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: space-between;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 62rem) {
+  .hero .wrap, .intro .wrap, .band .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hero .wrap { padding-block: 3.5rem; }
+  .block .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .block-label { position: static; }
+  .steps { grid-template-columns: 1fr; }
+  section.block { padding-block: 3.5rem; }
+  .band { padding-block: 3.5rem; }
+}
+@media (max-width: 44rem) {
+  .cards, .defs, .pair { grid-template-columns: 1fr; }
+  .papers li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .row, .axis { grid-template-columns: 6.6rem 1fr; }
+  .row-name { font-size: 0.78rem; }
+  .chart { padding: 1.2rem 1rem 1rem; }
+  .form { padding: 1.4rem; }
+  .band .big { font-size: 1.9rem; }
+}
+
+/* ---- illustrative figure: rack thermal utilization ---- */
+:root { --heat: #B5612C; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --heat: #E09A66; }
+}
+:root[data-theme="dark"] { --heat: #E09A66; }
+
+.figure { background: var(--panel); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.figure .wrap { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+.util-fig { margin: 0; }
+.util-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  font-family: var(--data); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1rem;
+}
+.util-tag { color: var(--heat); }
+.util { display: block; width: 100%; height: auto; }
+.util-note {
+  margin: 1rem 0 0 0; max-width: 56ch;
+  font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
+}
+</style>
+
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="MechInfer Infra home">
+      <svg width="80" height="58" viewBox="0 0 68 64" aria-hidden="true">
+        <g stroke="currentColor" fill="none" stroke-linecap="round" style="color:var(--navy)">
+          <path d="M10 32 H58" stroke-width="1.6" opacity="0.5"/>
+          <line x1="10" y1="24" x2="10" y2="40" stroke-width="2.4"/>
+          <line x1="6" y1="24" x2="14" y2="24" stroke-width="2.2"/>
+          <line x1="6" y1="40" x2="14" y2="40" stroke-width="2.2"/>
+        </g>
+        <g stroke="currentColor" fill="none" stroke-linecap="round" style="color:var(--teal)">
+          <line x1="34" y1="16" x2="34" y2="48" stroke-width="2.4"/>
+          <line x1="30" y1="16" x2="38" y2="16" stroke-width="2.2"/>
+          <line x1="30" y1="48" x2="38" y2="48" stroke-width="2.2"/>
+          <g opacity="0.75">
+            <line x1="58" y1="10" x2="58" y2="54" stroke-width="2.4"/>
+            <line x1="54" y1="10" x2="62" y2="10" stroke-width="2.2"/>
+            <line x1="54" y1="54" x2="62" y2="54" stroke-width="2.2"/>
+          </g>
+        </g>
+        <g fill="currentColor" style="color:var(--navy)">
+          <circle cx="10" cy="32" r="3.4"/><circle cx="34" cy="32" r="3.4"/><circle cx="58" cy="32" r="3.4"/>
+        </g>
+      </svg>
+      <span class="mark-type">
+        <b>Mech<i>Infer</i> Infra</b>
+        <span>Mechanism-informed inference</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#areas">Where it applies</a>
+      <a href="#brings">What each side brings</a>
+      <a href="#produces">What it produces</a>
+      <a href="#principles">Principles</a>
+      <a class="cta" href="#enquiries">Enquiries</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Mechanism-informed inference for physical systems</span>
+        <h1>Working with faculty and research groups.</h1>
+        <p class="lede">MechInferTech builds inference tied to the mechanism being measured. Rather than fitting a curve to data, a specification states the physics first, declares in advance what that physics makes identifiable, and then reports what the evidence supports, what it cannot establish, and what to measure next.</p>
+        <p class="lede ai">Where the data cannot carry an estimate, it withholds one and says so. We are looking for faculty collaborators who want to develop that kind of specification in their own field.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#enquiries">Start a conversation</a>
+          <a class="btn line" href="#areas">Where it applies</a>
+        </div>
+      </div>
+      <aside class="facts" aria-label="At a glance">
+        <div class="facts-head"><span>At a glance</span><span>Collaboration</span></div>
+        <div class="fact"><div class="v">We bring the platform</div><div class="k">A working inference engine, under licence</div></div>
+        <div class="fact"><div class="v">And the problems</div><div class="k">Measurement problems that come from industry</div></div>
+        <div class="fact"><div class="v">Publication expected</div><div class="k">Results are published, not restricted</div></div>
+        <div class="fact"><div class="v">No capital asked for</div><div class="k">We are not asking the institution for funding</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="intro">
+    <div class="wrap">
+      <p>A specification is a declared model of the process that produced the readings, written down before the data arrive so that the fit can contradict it. What it is asked for is not only an estimate but a verdict: whether the quantity is identifiable from the measurements at all, and if it is not, what measurement would make it so.</p>
+      <p>That question is often more interesting than the estimate. A great many quantities are reported as single numbers from records that can only bound them, and establishing which is which, in a particular system, is a piece of work in its own right.</p>
+    </div>
+  </div>
+
+  <section class="block" id="areas">
+    <div class="wrap">
+      <div class="block-label"><span class="idx">01</span><h2>Where it applies</h2></div>
+      <ul class="steps">
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Thermal and fluid systems</h3>
+          <p>Heat transfer and flow, where the governing relations are well understood but the plant is rarely operated across the range that would separate them.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Energy and ground systems</h3>
+          <p>Loops and reservoirs measured through a long, slow response, where several properties act together on what the sensor records.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Materials and thin films</h3>
+          <p>Deposition, diffusion and transport, where the quantity of interest is reached only through its effect on something else.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Semiconductor and process systems</h3>
+          <p>Process steps characterised indirectly, under conditions chosen for throughput rather than for identifiability.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Infrastructure systems</h3>
+          <p>Installed plant carrying years of operating records that were never collected as an experiment.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Quantum channels</h3>
+          <p>Channel characterisation, where what a given set of measurements can and cannot determine is itself the hard question.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="brings">
+    <div class="wrap">
+      <div class="block-label"><span class="idx">02</span><h2>What each side brings</h2></div>
+      <ul class="steps pair">
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>MechInferTech</h3>
+          <p>A working inference platform, brought under licence. Specifications, validation and sealed run records. Our own funding, and measurement problems that come from industry.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Faculty and research groups</h3>
+          <p>Domain expertise and the mechanism itself. Laboratory access and instrumentation. Students and research scholars who will test a specification harder than any customer will.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="produces">
+    <div class="wrap">
+      <div class="block-label"><span class="idx">03</span><h2>What a collaboration produces</h2></div>
+      <ul class="steps pair">
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Joint specifications</h3>
+          <p>A written mechanism for a particular system, with its identifiability declared before any data is fitted.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Published validation</h3>
+          <p>Results checkable against their sources. Publication is expected, not restricted.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Student and scholar projects</h3>
+          <p>Problems with a defined question, real data and an answer that can be wrong.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Industrial measurement problems</h3>
+          <p>Questions that arrive from operating plant rather than from a textbook.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block alt" id="principles">
+    <div class="wrap">
+      <div class="block-label"><span class="idx">04</span><h2>Operating principles</h2></div>
+      <ul class="steps">
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Ownership agreed first</h3>
+          <p>Joint work is agreed in writing before it starts, including who owns the result.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>Named accountability</h3>
+          <p>Named signatories are accountable for every assessment the platform produces.</p>
+        </li>
+        <li>
+          <span class="glyph"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="color:var(--teal)"><path d="M2 7 H20" opacity="0.5"/><line x1="4" y1="5" x2="4" y2="9"/><line x1="11" y1="4" x2="11" y2="10"/><line x1="18" y1="5" x2="18" y2="9"/></g></svg></span>
+          <h3>A defined scope</h3>
+          <p>Institution IP stays with the Institution; platform IP stays with MechInfer. The life sciences vertical sits in a separate venture, outside this scope.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="enquiries">
+    <div class="wrap">
+      <div>
+        <h2>Enquiries</h2>
+        <p class="big">A first step is a conversation about one problem in your own area.</p>
+        <p>Tell us the quantity you are asked for, how it is measured now, and what the measurement does not vary. That is usually enough to say whether a joint specification is worth writing.</p>
+        <p><a class="btn solid" href="mailto:info@mechinfer.com?subject=MechInferTech%20collaboration">info@mechinfer.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MechInfer Infra &middot; mechanism-informed inference</span>
+    <span>&copy; 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
