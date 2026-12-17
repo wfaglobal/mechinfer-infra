@@ -110,10 +110,13 @@ a { color: inherit; }
 .nav a.cta:hover { background: var(--teal); color: var(--paper); }
 @media (max-width: 62rem) { .nav a:not(.cta) { display: none; } }
 @media (max-width: 34rem) {
-  .mark svg { width: 60px; height: 43px; }
+  .mark svg { width: 38px; height: 27px; }
   /* Two words, not one like the parent mark: keep them on a single line. */
-  .mark-type b { font-size: 1.32rem; white-space: nowrap; }
+  .mark-type b { font-size: 1.25rem; white-space: nowrap; }
   .mark-type span { display: none; }
+  .topbar .wrap { gap: 0.8rem; min-height: 4.4rem; padding-left: 16px; padding-right: 16px; }
+  .mark { gap: 0.55rem; }
+  .nav { gap: 0.7rem; }
 }
 
 /* ---- hero ---- */
@@ -361,7 +364,7 @@ footer .wrap {
   .band { padding-block: 3.5rem; }
 }
 @media (max-width: 44rem) {
-  .cards, .defs, .pair { grid-template-columns: 1fr; }
+  .cards, .defs, .pair, .steps, .steps.pair { grid-template-columns: 1fr; }
   .papers li { grid-template-columns: 1fr; gap: 0.3rem; }
   .row, .axis { grid-template-columns: 6.6rem 1fr; }
   .row-name { font-size: 0.78rem; }
